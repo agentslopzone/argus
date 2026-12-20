@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ARGUS — Motion analysis studio</title>
+    <link rel="icon" href="/argus.svg" />
+    <meta
+      name="description"
+      content="Inspect face landmarks, iris position, hand movement and sound on one video timeline in your browser."
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <img width="38" src="/argus.svg" alt="" /><b>ARGUS</b
+        ><span class="sub">Motion analysis studio</span>
+        <div class="grow"></div>
+        <a
+          href="https://github.com/agentslopzone/argus"
+          target="_blank"
+          rel="noopener"
+          >GitHub ↗</a
+        ><button id="guide">Guide</button
+        ><button class="primary" id="open">＋ Open video</button
+        ><input id="file" type="file" accept="video/*" hidden />
+      </nav>
+    </header>
+    <main>
+      <div class="title">
+        <span class="pulse"></span><strong id="name">Studio calibration</strong
+        ><small id="meta">Synthetic sample</small>
+        <div class="grow"></div>
+        <button id="sample">Load sample</button
+        ><button id="export">↓ Export</button>
+      </div>
+      <div class="grid">
+        <section id="viewer">
+          <div id="frame">
+            <video id="v" playsinline muted preload="auto"></video
+            ><canvas id="layer"></canvas>
+            <div class="tag" id="state">INITIALIZING</div>
+            <div class="tag" id="stamp">00:00.000</div>
+          </div>
+          <div id="toggles">
+            <button data-mode="mesh" aria-pressed="true">Face mesh</button
+            ><button data-mode="eyes" aria-pressed="true">Iris</button
+            ><button data-mode="mouth" aria-pressed="true">Lips</button
+            ><button data-mode="hands" aria-pressed="true">Hands</button
+            ><button data-mode="motion" aria-pressed="false">Motion</button>
+            <div class="grow"></div>
+            <button id="depth">3D view</button
+            ><button id="raw" title="Toggle overlays (O)">Original</button
+            ><button id="expand" title="Fullscreen">⛶</button>
+          </div>
+        </section>
+        <aside>
+          <section>
+            <h3><span>01</span> Ocular detail <small id="zoom">CROP</small></h3>
+            <div class="dual">
+              <canvas id="eyeL" width="300" height="140"></canvas
+              ><canvas id="eyeR" width="300" height="140"></canvas>
+            </div>
+            <div class="row">
+              <label>Iris X <b id="iris">—</b></label
+              ><label>Y <b id="vert">—</b></label
+              ><canvas
+                class="spark"
+                id="irisGraph"
+                width="270"
+                height="56"
+              ></canvas>
+            </div>
+          </section>
+          <section>
+            <h3><span>02</span> Lip motion <small>APERTURE</small></h3>
+            <div class="row">
+              <canvas id="lip" width="260" height="108"></canvas>
+              <div class="stack">
+                <b id="gap">—</b
+                ><canvas id="lipGraph" width="270" height="52"></canvas>
+              </div>
+            </div>
+          </section>
+          <section>
+            <h3><span>03</span> Hand tracking <small id="count">—</small></h3>
+            <div class="row">
+              <canvas id="hand" width="220" height="120"></canvas>
+              <div class="stack">
+                <label>Index tip · px</label><b id="tip">—</b
+                ><canvas id="handGraph" width="270" height="46"></canvas>
+              </div>
+            </div>
+          </section>
+          <section>
+            <h3>
+              <span>04</span> Audio signal
+              <small id="audioState">PLAY TO SAMPLE</small>
+            </h3>
+            <div class="row">
+              <label>Pitch <b id="pitch">—</b></label
+              ><label>Level <b id="level">—</b></label>
+            </div>
+            <canvas id="signal" width="620" height="68"></canvas>
+          </section>
+        </aside>
+      </div>
+      <section class="timeline">
+        <div class="row">
+          <button id="prev" title="Back 1/30 s">◀Ⅰ</button
+          ><button id="play" class="primary" aria-label="Play or pause">
+            ▶</button
+          ><button id="next" title="Forward 1/30 s">Ⅰ▶</button
+          ><output id="time">00:00 / 00:10</output>
+          <div class="grow"></div>
+          <button id="mute">Unmute</button
+          ><select id="rate" aria-label="Playback speed">
+            <option value=".25">0.25×</option>
+            <option value=".5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="1.5">1.5×</option>
+          </select>
+        </div>
+        <div id="track">
+          <canvas id="strip" width="1440" height="52"></canvas
+          ><input
+            id="seek"
+            type="range"
+            min="0"
+            max="1"
+            step="any"
+            value="0"
+            aria-label="Seek"
+          />
+        </div>
+      </section>
+      <footer>
+        <span id="notice"
+          >Synthetic portrait · camera movement + test tones</span
+        ><span>Local processing · No media uploads</span>
+      </footer>
+    </main>
+    <dialog id="modal">
+      <button id="close" aria-label="Close">×</button>
+      <div id="content"></div>
+    </dialog>
+    <div id="drop">Drop video to inspect</div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

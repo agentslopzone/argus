@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.vercel/
+public/models/
+public/wasm/
+.env*
+.DS_Store
+._*
+public/vision.js
+.vercel
